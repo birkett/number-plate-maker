@@ -1,0 +1,43 @@
+.square-plate-new-border-container {
+    width: 17.5rem;
+    height: 12.7rem;
+    aspect-ratio: 203 / 280;
+    margin: 0;
+    padding: 0;
+    border-radius: 1.0rem;
+    font-family: "dvlavrm", sans-serif;
+    color: black;
+    text-transform: uppercase;
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0.5rem 0.5rem 1.0rem black;
+}
+
+.square-plate-new-border-number {
+    width: 27.5rem;
+    font-size: 6.6rem;
+    overflow: hidden;
+    line-height: 0.9;
+    text-align: center;
+    outline: 0.2rem solid black;
+    border-radius: 0.5rem;
+    flex: 0.95;
+}
+
+.square-new-border-badge {
+    position: relative;
+    left: -0.37rem;
+    width: 1.5rem;
+    height: 12.18rem;
+    border-radius: 0.6rem 0 0 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.0rem;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: white;
+    padding: 0.25rem;
+}

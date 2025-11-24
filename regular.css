@@ -44,8 +44,8 @@
     max-width: 2.5rem;
 }
 
-.maker,
-.bs-number {
+.regular-maker,
+.regular-bs-number {
     position: absolute;
     font-family: sans-serif;
     font-weight: lighter;
@@ -55,6 +55,6 @@
     color: black;
 }
 
-.bs-number {
+.regular-bs-number {
     right: 1.1rem;
 }

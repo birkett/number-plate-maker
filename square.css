@@ -1,0 +1,57 @@
+.square-plate-container {
+    width: 17.5rem;
+    height: 12.7rem;
+    aspect-ratio: 203 / 280;
+    margin: 0;
+    padding: 0;
+    border-radius: 1.0rem;
+    font-family: "dvlavrm", sans-serif;
+    color: black;
+    text-transform: uppercase;
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    outline-offset: -0.35rem;
+    outline: 0.2rem solid black;
+    box-shadow: 0.5rem 0.5rem 1.0rem black;
+}
+
+.square-plate-number {
+    width: 27.5rem;
+    font-size: 6.6rem;
+    overflow: hidden;
+    line-height: 0.9;
+    text-align: center;
+}
+
+.square-badge {
+    position: relative;
+    left: 0.2em;
+    width: 2.0rem;
+    height: 11.5rem;
+    border-radius: 0.6rem 0 0 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.0rem;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: white;
+    padding: 0.25rem;
+}
+
+.square-maker,
+.square-bs-number {
+    position: absolute;
+    font-family: sans-serif;
+    font-weight: lighter;
+    font-size: 0.4rem;
+    margin: 12.0rem 0 0 0;
+    padding: 0 0.35rem 0 0.25rem;
+    color: black;
+}
+
+.square-bs-number {
+    right: 1.1rem;
+}
