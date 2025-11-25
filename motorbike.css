@@ -1,0 +1,58 @@
+.motorbike-plate-container {
+    width: 14.4rem;
+    height: 11.13rem;
+    aspect-ratio: 178 / 230;
+    margin: 0;
+    padding: 0;
+    border-radius: 1.0rem;
+    font-family: "dvlavrm", sans-serif;
+    color: black;
+    text-transform: uppercase;
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    outline-offset: -0.35rem;
+    outline: 0.2rem solid black;
+    box-shadow: 0.5rem 0.5rem 1.0rem black;
+}
+
+.motorbike-plate-number {
+    width: 27.5rem;
+    font-size: 5.65rem;
+    overflow: hidden;
+    line-height: 0.9;
+    text-align: center;
+}
+
+.motorbike-badge {
+    position: absolute;
+    top: 6.05rem;
+    left: 0.5rem;
+    width: 1.0rem;
+    height: 3.5rem;
+    border-radius: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.0rem;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.0rem;
+    color: white;
+    padding: 0.25rem;
+}
+
+.motorbike-maker,
+.motorbike-bs-number {
+    position: absolute;
+    font-family: sans-serif;
+    font-weight: lighter;
+    font-size: 0.4rem;
+    margin: 10.6rem 0 0 0;
+    padding: 0 0.35rem 0 0.25rem;
+    color: black;
+}
+
+.motorbike-bs-number {
+    right: 1.1rem;
+}
