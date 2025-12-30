@@ -31,19 +31,3 @@ body {
     gap: 1rem;
     flex-direction: column;
 }
-
-.bg-white {
-    background-color: white;
-}
-
-.bg-yellow {
-    background-color: #fbda06;
-}
-
-.bg-blue {
-    background-color: #4169e1;
-}
-
-.bg-green {
-    background-color: #00b74f;
-}

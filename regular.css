@@ -2,59 +2,42 @@
     width: 32.5rem;
     height: 6.95rem;
     aspect-ratio: 111/520;
-    margin: 0;
-    padding: 0;
-    border-radius: 1.0rem;
-    font-family: "dvlavrm", sans-serif;
-    color: black;
-    text-transform: uppercase;
-    display: flex;
-    position: relative;
-    justify-content: center;
-    align-items: center;
+}
+
+.regular-plate-container-outer-border {
     outline-offset: -0.35rem;
     outline: 0.2rem solid black;
-    box-shadow: 0.5rem 0.5rem 1.0rem black;
 }
 
 .regular-plate-number {
-    width: 27.5rem;
-    font-size: 6.6rem;
-    overflow: hidden;
     white-space: nowrap;
-    text-align: center;
 }
 
-.regular-badge {
-    position: relative;
-    left: -0.625rem;
+.regular-plate-number-inner-border {
+    outline-offset: 0.65rem;
+    outline: 0.2rem solid black;
+    border-radius: 0.1rem;
+    flex: 0.93;
+}
+
+.regular-plate-badge {
     width: 3.1rem;
+    font-size: 2.3rem;
+}
+
+.regular-plate-badge-inner-border {
+    left: -1.01rem;
+    height: 6.95rem;
+    border-radius: 1.0rem 0 0 1.0rem;
+}
+
+.regular-plate-badge-outer-border {
+    left: -0.625rem;
     height: 6.3rem;
     border-radius: 0.6rem 0 0 0.6rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.0rem;
-    justify-content: center;
-    align-items: center;
-    font-size: 2.3rem;
-    color: white;
 }
 
-.flag {
-    max-width: 2.5rem;
-}
-
-.regular-maker,
-.regular-bs-number {
-    position: absolute;
-    font-family: sans-serif;
-    font-weight: lighter;
-    font-size: 0.4rem;
+.regular-plate-maker,
+.regular-plate-bs-number {
     margin: 6.4rem 0 0 0;
-    padding: 0 0.35rem 0 0.25rem;
-    color: black;
-}
-
-.regular-bs-number {
-    right: 1.1rem;
 }
