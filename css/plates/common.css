@@ -1,3 +1,14 @@
+@font-face {
+    font-family: 'dvlavrm';
+    src: url('../../font/dvlavrm-webfont.eot') format('embedded-opentype'),
+    url('../../font/dvlavrm-webfont.woff2') format('woff2'),
+    url('../../font/dvlavrm-webfont.woff') format('woff'),
+    url('../../font/dvlavrm-webfont.ttf') format('truetype'),
+    url('../../font/dvlavrm-webfont.svg#dvla_-_vrmregular') format('svg');
+    font-weight: normal;
+    font-style: normal
+}
+
 .bg-white {
     background-color: white;
 }
@@ -22,7 +33,7 @@
     margin: 0;
     padding: 0;
     border-radius: 1.0rem;
-    font-family: "dvlavrm", sans-serif;
+    font-family: 'dvlavrm', sans-serif;
     color: black;
     text-transform: uppercase;
     display: flex;
