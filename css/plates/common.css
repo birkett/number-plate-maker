@@ -19,17 +19,23 @@
 
 .bg-blue {
     background-color: #4169e1;
+    color: white;
 }
 
 .bg-green {
     background-color: #00b74f;
+    color: white;
+}
+
+.bg-none {
+    color: black;
 }
 
 .flag {
     max-width: 2.5rem;
 }
 
-.common-plate-container {
+.plate-container {
     margin: 0;
     padding: 0;
     border-radius: 1.0rem;
@@ -43,25 +49,24 @@
     box-shadow: 0.5rem 0.5rem 1.0rem black;
 }
 
-.common-plate-number {
+.plate-number {
     width: 27.5rem;
     overflow: hidden;
     text-align: center;
     font-size: 6.6rem;
 }
 
-.common-plate-badge {
+.plate-badge {
     position: relative;
     display: flex;
     flex-direction: column;
     gap: 1.0rem;
     justify-content: center;
     align-items: center;
-    color: white;
 }
 
-.common-plate-maker,
-.common-plate-bs-number {
+.plate-maker,
+.plate-bs-number {
     position: absolute;
     font-family: sans-serif;
     font-weight: lighter;
@@ -70,6 +75,6 @@
     color: black;
 }
 
-.common-plate-bs-number {
+.plate-bs-number {
     right: 1.1rem;
 }

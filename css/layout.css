@@ -1,22 +1,71 @@
-html {
-    font-size: clamp(6px, 2.5vw, 32px);
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-size: clamp(6px, calc(1vw + 1vh), 32px);
+    font-family: sans-serif;
 }
 
-body {
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+.container {
     background-size: 0.3rem 0.3rem;
     background-color: #e9e9e9;
     background-image:
         repeating-linear-gradient(0deg, #cecece 0 0.03rem, transparent 0.03rem 1.2rem),
         repeating-linear-gradient(-90deg, #cecece 0 0.03rem, transparent 0.03rem 1.2rem);
+
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
-.container {
+.left {
+    flex: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(206, 206, 206, 1.0) 0%,
+        rgba(206, 206, 206, 1.0) 33%,
+        rgba(233, 233, 233, 0) 100%
+    );
+    font-size: 0.5rem;
     display: flex;
+    min-height: 0;
+    height: 100%;
+    padding: 1rem;
+    gap: 0.25rem;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+input,
+select {
+    display: block;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+input:focus,
+select:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+.right {
+    flex: 2;
+    display: flex;
+    min-height: 0;
+    height: 100%;
+    padding: 1rem;
     gap: 1rem;
     flex-direction: column;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
 }

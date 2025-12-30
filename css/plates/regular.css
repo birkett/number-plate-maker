@@ -1,43 +1,49 @@
-.regular-plate-container {
+.regular {
     width: 32.5rem;
     height: 6.95rem;
     aspect-ratio: 111/520;
 }
 
-.regular-plate-container-outer-border {
+.regular.outer-border {
     outline-offset: -0.35rem;
     outline: 0.2rem solid black;
 }
 
-.regular-plate-number {
+.regular .plate-number {
     white-space: nowrap;
 }
 
-.regular-plate-number-inner-border {
+.regular.inner-border .plate-number,
+.regular.none-border .plate-number {
     outline-offset: 0.65rem;
     outline: 0.2rem solid black;
     border-radius: 0.1rem;
     flex: 0.93;
 }
 
-.regular-plate-badge {
+.regular.none-border .plate-number {
+    outline-width: 0;
+}
+
+.regular .plate-badge {
     width: 3.1rem;
     font-size: 2.3rem;
 }
 
-.regular-plate-badge-inner-border {
+.regular.inner-border .plate-badge,
+.regular.none-border .plate-badge {
     left: -1.01rem;
     height: 6.95rem;
     border-radius: 1.0rem 0 0 1.0rem;
 }
 
-.regular-plate-badge-outer-border {
+.regular.outer-border .plate-badge {
     left: -0.625rem;
     height: 6.3rem;
     border-radius: 0.6rem 0 0 0.6rem;
 }
 
-.regular-plate-maker,
-.regular-plate-bs-number {
+.regular .plate-maker,
+.regular .plate-bs-number {
     margin: 6.4rem 0 0 0;
 }

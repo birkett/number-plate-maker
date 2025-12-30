@@ -1,20 +1,20 @@
-.motorbike-plate-container {
+.motorbike {
     width: 14.4rem;
     height: 11.13rem;
     aspect-ratio: 178 / 230;
 }
 
-.motorbike-plate-container-outer-border {
+.motorbike.outer-border {
     outline-offset: -0.35rem;
     outline: 0.2rem solid black;
 }
 
-.motorbike-plate-number {
+.motorbike .plate-number {
     font-size: 5.65rem;
     line-height: 0.9;
 }
 
-.motorbike-plate-badge {
+.motorbike .plate-badge {
     position: absolute;
     top: 6.05rem;
     left: 0.5rem;
@@ -25,7 +25,7 @@
     padding: 0.25rem;
 }
 
-.motorbike-plate-maker,
-.motorbike-plate-bs-number {
+.motorbike .plate-maker,
+.motorbike .plate-bs-number {
     margin: 10.6rem 0 0 0;
 }

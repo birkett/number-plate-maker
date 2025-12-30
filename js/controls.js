@@ -1,0 +1,192 @@
+const FRONT_PLATE_STYLES = [
+    'none',
+    'regular',
+    'motorbike',
+];
+
+const REAR_PLATE_STYLES = [
+    'none',
+    'regular',
+    'square',
+    'motorbike',
+];
+
+const BORDER_STYLES = [
+    'none',
+    'inner',
+    'outer',
+];
+
+const BADGE_BACKGROUNDS = [
+    'none',
+    'blue',
+    'green',
+];
+
+const BADGE_TYPES = {
+    'None': 'none',
+    'UK': 'union_jack.svg',
+};
+
+const uppercaseWord = (word) => {
+    if (!word) {
+        return '';
+    }
+
+    const [first, ...rest] = word;
+
+    return first.toUpperCase() + rest.join('');
+};
+
+const frontPlate = document.getElementById('front-plate');
+const rearPlate = document.getElementById('rear-plate');
+const frontPlateBadge = document.getElementById('front-plate-badge');
+const rearPlateBadge = document.getElementById('rear-plate-badge');
+
+const numberInput = document.getElementById('input-number');
+
+numberInput.addEventListener('input', () => {
+    const numberElements = document.getElementsByClassName('plate-number');
+
+    for (const element of numberElements) {
+        element.textContent = numberInput.value;
+    }
+});
+
+const makerInput = document.getElementById('input-maker');
+
+makerInput.addEventListener('input', () => {
+    const makerElements = document.getElementsByClassName('plate-maker');
+
+    for (const element of makerElements) {
+        element.textContent = makerInput.value;
+    }
+});
+
+const frontStyleInput = document.getElementById('input-front-plate-style');
+
+FRONT_PLATE_STYLES.forEach((style) => {
+    frontStyleInput.add(new Option(uppercaseWord(style), style));
+});
+
+frontStyleInput.addEventListener('change', () => {
+    frontPlate.style.display = 'none';
+
+    if (frontStyleInput.value !== 'none') {
+        frontPlate.style.display = 'flex';
+
+        FRONT_PLATE_STYLES.forEach((style) => {
+            frontPlate.classList.remove(style);
+        });
+
+        frontPlate.classList.add(frontStyleInput.value);
+    }
+});
+
+const rearStyleInput = document.getElementById('input-rear-plate-style');
+
+REAR_PLATE_STYLES.forEach((style) => {
+    rearStyleInput.add(new Option(uppercaseWord(style), style));
+});
+
+rearStyleInput.addEventListener('change', () => {
+    rearPlate.style.display = 'none';
+
+    if (rearStyleInput.value !== 'none') {
+        rearPlate.style.display = 'flex';
+
+        REAR_PLATE_STYLES.forEach((style) => {
+            rearPlate.classList.remove(style);
+        });
+
+        rearPlate.classList.add(rearStyleInput.value);
+    }
+});
+
+const frontBorderInput = document.getElementById('input-front-plate-border');
+const rearBorderInput = document.getElementById('input-rear-plate-border');
+
+BORDER_STYLES.forEach((style) => {
+    frontBorderInput.add(new Option(uppercaseWord(style), style));
+    rearBorderInput.add(new Option(uppercaseWord(style), style));
+});
+
+frontBorderInput.addEventListener('change', () => {
+    BORDER_STYLES.forEach((style) => {
+        frontPlate.classList.remove(style + '-border');
+    });
+
+    frontPlate.classList.add(frontBorderInput.value + '-border');
+});
+
+rearBorderInput.addEventListener('change', () => {
+    BORDER_STYLES.forEach((style) => {
+        rearPlate.classList.remove(style + '-border');
+    });
+
+    rearPlate.classList.add(rearBorderInput.value + '-border');
+});
+
+const frontBadgeInput = document.getElementById('input-front-plate-badge');
+const rearBadgeInput = document.getElementById('input-rear-plate-badge');
+
+Object.keys(BADGE_TYPES).forEach((type) => {
+    frontBadgeInput.add(new Option(type, BADGE_TYPES[type]));
+    rearBadgeInput.add(new Option(type, BADGE_TYPES[type]));
+});
+
+frontBadgeInput.addEventListener('change', () => {
+    frontPlateBadge.style.display = 'none';
+
+    if (frontBadgeInput.value !== 'none') {
+        frontPlateBadge.style.display = 'flex';
+
+        const img = frontPlateBadge.querySelector('img');
+
+        img.src = 'img/flags/' + frontBadgeInput.value;
+    }
+});
+
+rearBadgeInput.addEventListener('change', () => {
+    rearPlateBadge.style.display = 'none';
+
+    if (rearBadgeInput.value !== 'none') {
+        rearPlateBadge.style.display = 'flex';
+
+        const img = rearPlateBadge.querySelector('img');
+
+        img.src = 'img/flags/' + rearBadgeInput.value;
+    }
+});
+
+const frontBadgeBackgroundInput = document.getElementById('input-front-plate-badge-background');
+const rearBadgeBackgroundInput = document.getElementById('input-rear-plate-badge-background');
+
+BADGE_BACKGROUNDS.forEach((background) => {
+    frontBadgeBackgroundInput.add(new Option(uppercaseWord(background), background));
+    rearBadgeBackgroundInput.add(new Option(uppercaseWord(background), background));
+});
+
+frontBadgeBackgroundInput.addEventListener('change', () => {
+    BADGE_BACKGROUNDS.forEach((background) => {
+        frontPlateBadge.classList.remove('bg-' + background);
+    });
+
+    frontPlateBadge.classList.add('bg-' + frontBadgeBackgroundInput.value);
+});
+
+rearBadgeBackgroundInput.addEventListener('change', () => {
+    BADGE_BACKGROUNDS.forEach((background) => {
+        rearPlateBadge.classList.remove('bg-' + background);
+    });
+
+    rearPlateBadge.classList.add('bg-' + rearBadgeBackgroundInput.value);
+});
+
+const inputs = document.querySelectorAll('input, select');
+
+inputs.forEach((input) => {
+    const event = new Event('change', { bubbles: true });
+
+    input.dispatchEvent(event);
+});
