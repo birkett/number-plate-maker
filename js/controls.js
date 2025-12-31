@@ -65,7 +65,7 @@ makerInput.addEventListener('input', (e) => {
     }
 });
 
-const validationHandler = (maxChars) => (e) => {
+const validationHandler = (e) => {
     if (e.inputType.startsWith('delete')) {
         return;
     }
@@ -75,15 +75,15 @@ const validationHandler = (maxChars) => (e) => {
         (e.data ?? '') +
         e.target.value.slice(e.target.selectionEnd);
 
-    const regex = /^[A-Za-z0-9 ]*$/;
+    const regex = new RegExp(`^${e.target.pattern}$`);
 
-    if (!regex.test(next) || next.length > maxChars) {
+    if (!regex.test(next) || next.length > e.target.maxLength) {
         e.preventDefault();
     }
 };
 
-numberInput.addEventListener('beforeinput', validationHandler(8));
-makerInput.addEventListener('beforeinput', validationHandler(27));
+numberInput.addEventListener('beforeinput', validationHandler);
+makerInput.addEventListener('beforeinput', validationHandler);
 
 const frontStyleInput = document.getElementById('input-front-plate-style');
 
