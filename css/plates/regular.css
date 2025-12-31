@@ -13,16 +13,15 @@
     white-space: nowrap;
 }
 
-.regular.inner-border .plate-number,
-.regular.none-border .plate-number {
+.regular.inner-border .plate-number {
     outline-offset: 0.65rem;
     outline: 0.2rem solid black;
     border-radius: 0.1rem;
-    flex: 0.93;
 }
 
+.regular.inner-border .plate-number,
 .regular.none-border .plate-number {
-    outline-width: 0;
+    flex: 0.93;
 }
 
 .regular .plate-badge {

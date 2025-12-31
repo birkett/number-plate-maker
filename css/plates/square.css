@@ -13,15 +13,14 @@
     line-height: 0.9;
 }
 
-.square.inner-border .plate-number,
-.square.none-border .plate-number {
+.square.inner-border .plate-number {
     outline: 0.2rem solid black;
     border-radius: 0.5rem;
-    flex: 0.95;
 }
 
+.square.inner-border .plate-number,
 .square.none-border .plate-number {
-    outline-width: 0;
+    flex: 0.95;
 }
 
 .square .plate-badge {

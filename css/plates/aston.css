@@ -1,0 +1,51 @@
+.aston {
+    width: 34.375rem;
+    height: 10.76rem;
+    aspect-ratio: 172/520;
+}
+
+.plate-container.aston {
+    border-radius: 5% 5% 10% 10% / 10% 10% 85% 85%;
+}
+
+.aston.outer-border {
+    outline-offset: -0.35rem;
+    outline: 0.2rem solid black;
+}
+
+.aston .plate-number {
+    margin-top: -1.5rem;
+    white-space: nowrap;
+}
+
+.aston.inner-border .plate-number {
+    outline-offset: 0.65rem;
+    outline: 0.2rem solid black;
+    border-radius: 0.1rem;
+}
+
+.aston .plate-badge {
+    width: 3.1rem;
+    margin-top: -1.5rem;
+}
+
+.aston.none-border .plate-badge,
+.aston.inner-border .plate-badge,
+.aston.outer-border .plate-badge {
+    left: -0.625rem;
+    height: 6.3rem;
+    border-radius: 0.6rem;
+}
+
+.aston.inner-border .plate-badge {
+    left: -1.0rem;
+}
+
+.aston .plate-maker {
+    margin: 7.0rem 0 0 0;
+}
+
+.aston .plate-bs-number {
+    right: auto;
+    margin: 8.5rem 0 0 0;
+}

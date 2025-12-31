@@ -9,6 +9,7 @@ const REAR_PLATE_STYLES = [
     'regular',
     'square',
     'motorbike',
+    'aston',
 ];
 
 const BORDER_STYLES = [
