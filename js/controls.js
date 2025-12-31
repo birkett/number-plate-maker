@@ -45,23 +45,43 @@ const rearPlateBadge = document.getElementById('rear-plate-badge');
 
 const numberInput = document.getElementById('input-number');
 
-numberInput.addEventListener('input', () => {
+numberInput.addEventListener('input', (e) => {
     const numberElements = document.getElementsByClassName('plate-number');
 
     for (const element of numberElements) {
-        element.textContent = numberInput.value;
+        element.textContent = e.target.value;
     }
 });
 
 const makerInput = document.getElementById('input-maker');
 
-makerInput.addEventListener('input', () => {
+makerInput.addEventListener('input', (e) => {
     const makerElements = document.getElementsByClassName('plate-maker');
 
     for (const element of makerElements) {
-        element.textContent = makerInput.value;
+        element.textContent = e.target.value;
     }
 });
+
+const validationHandler = (maxChars) => (e) => {
+    if (e.inputType.startsWith('delete')) {
+        return;
+    }
+
+    const next =
+        e.target.value.slice(0, e.target.selectionStart) +
+        (e.data ?? '') +
+        e.target.value.slice(e.target.selectionEnd);
+
+    const regex = /^[A-Za-z0-9 ]*$/;
+
+    if (!regex.test(next) || next.length > maxChars) {
+        e.preventDefault();
+    }
+};
+
+numberInput.addEventListener('beforeinput', validationHandler(8));
+makerInput.addEventListener('beforeinput', validationHandler(27));
 
 const frontStyleInput = document.getElementById('input-front-plate-style');
 
