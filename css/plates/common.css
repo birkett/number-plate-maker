@@ -96,7 +96,12 @@
 
 .plate-lip {
     display: none;
-    box-shadow: 0.5rem 0.5rem 0.5rem black
+    box-shadow: 0.5rem 0.5rem 0.5rem black;
+    font-size: 0.5rem;
+    font-family: sans-serif;
+    font-weight: bold;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .front .plate-lip {
@@ -105,4 +110,19 @@
 
 .rear .plate-lip {
     background-color: #fbda06;
+}
+
+.black-lip .plate-lip {
+    background-color: black;
+    color: white;
+}
+
+.green-lip .plate-lip {
+    background-color: #00b74f;
+    color: white;
+}
+
+.blue-lip .plate-lip {
+    background-color: #4169e1;
+    color: white;
 }

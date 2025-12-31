@@ -12,6 +12,18 @@ const REAR_PLATE_STYLES = [
     'aston',
 ];
 
+// Aston is "lipped", but does not support customization - the lip element is used for shaping the plate.
+const STYLES_SUPPORTING_LIP = [
+    'regular',
+];
+
+const LIP_STYLES = [
+    'none',
+    'black',
+    'blue',
+    'green',
+];
+
 const BORDER_STYLES = [
     'none',
     'inner',
@@ -39,6 +51,12 @@ const uppercaseWord = (word) => {
     const [first, ...rest] = word;
 
     return first.toUpperCase() + rest.join('');
+};
+
+const triggerInputChange = (input) => {
+    const event = new Event('change', { bubbles: true });
+
+    input.dispatchEvent(event);
 };
 
 const frontPlate = document.getElementById('front-plate');
@@ -87,6 +105,7 @@ numberInput.addEventListener('beforeinput', validationHandler);
 makerInput.addEventListener('beforeinput', validationHandler);
 
 const frontStyleInput = document.getElementById('input-front-plate-style');
+const frontLipStyleInput = document.getElementById('input-front-plate-lip-style');
 
 FRONT_PLATE_STYLES.forEach((style) => {
     frontStyleInput.add(new Option(uppercaseWord(style), style));
@@ -104,9 +123,12 @@ frontStyleInput.addEventListener('change', () => {
 
         frontPlate.classList.add(frontStyleInput.value);
     }
+
+    triggerInputChange(frontLipStyleInput);
 });
 
 const rearStyleInput = document.getElementById('input-rear-plate-style');
+const rearLipStyleInput = document.getElementById('input-rear-plate-lip-style');
 
 REAR_PLATE_STYLES.forEach((style) => {
     rearStyleInput.add(new Option(uppercaseWord(style), style));
@@ -124,6 +146,8 @@ rearStyleInput.addEventListener('change', () => {
 
         rearPlate.classList.add(rearStyleInput.value);
     }
+
+    triggerInputChange(rearLipStyleInput);
 });
 
 const frontBorderInput = document.getElementById('input-front-plate-border');
@@ -214,10 +238,65 @@ rearBadgeBackgroundInput.addEventListener('change', () => {
     rearPlate.classList.add(rearBadgeBackgroundInput.value + '-badge');
 });
 
+const frontLippedInput = document.getElementById('input-front-plate-lipped');
+const rearLippedInput = document.getElementById('input-rear-plate-lipped');
+
+frontLippedInput.addEventListener('change', (e) => {
+    frontPlate.classList.remove('lipped');
+
+    if (e.target.checked && STYLES_SUPPORTING_LIP.includes(frontStyleInput.value)) {
+        frontPlate.classList.add('lipped');
+    }
+});
+
+rearLippedInput.addEventListener('change', (e) => {
+    rearPlate.classList.remove('lipped');
+
+    if (e.target.checked && STYLES_SUPPORTING_LIP.includes(rearStyleInput.value)) {
+        rearPlate.classList.add('lipped');
+    }
+});
+
+LIP_STYLES.forEach((style) => {
+    frontLipStyleInput.add(new Option(uppercaseWord(style), style));
+    rearLipStyleInput.add(new Option(uppercaseWord(style), style));
+});
+
+frontLipStyleInput.addEventListener('change', () => {
+    LIP_STYLES.forEach((style) => {
+        frontPlate.classList.remove(style + '-lip');
+    });
+
+    if (STYLES_SUPPORTING_LIP.includes(frontStyleInput.value)) {
+        frontPlate.classList.add(frontLipStyleInput.value + '-lip');
+    }
+});
+
+rearLipStyleInput.addEventListener('change', () => {
+    LIP_STYLES.forEach((style) => {
+        rearPlate.classList.remove(style + '-lip');
+    });
+
+    if (STYLES_SUPPORTING_LIP.includes(rearStyleInput.value)) {
+        rearPlate.classList.add(rearLipStyleInput.value + '-lip');
+    }
+});
+
+const frontLipTextInput = document.getElementById('input-front-plate-lip-text');
+const rearLipTextInput = document.getElementById('input-rear-plate-lip-text');
+
+frontLipTextInput.addEventListener('input', (e) => {
+    const lip = document.getElementById('front-plate-lip');
+
+    lip.textContent = e.target.value;
+});
+
+rearLipTextInput.addEventListener('input', (e) => {
+    const lip = document.getElementById('rear-plate-lip');
+
+    lip.textContent = e.target.value;
+});
+
 const inputs = document.querySelectorAll('input, select');
 
-inputs.forEach((input) => {
-    const event = new Event('change', { bubbles: true });
-
-    input.dispatchEvent(event);
-});
+inputs.forEach((input) => triggerInputChange(input));

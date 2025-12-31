@@ -45,3 +45,14 @@
 .regular .plate-bs-number {
     margin: 6.4rem 0 0 0;
 }
+
+.regular.lipped .plate-lip {
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    width: 23.15rem;
+    height: 0.65rem;
+    margin-top: 7.6rem;
+    border-radius: 0 0 0.6rem 0.6rem;
+}
