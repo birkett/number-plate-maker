@@ -93,3 +93,16 @@
 .plate-bs-number {
     right: 1.1rem;
 }
+
+.plate-lip {
+    display: none;
+    box-shadow: 0.5rem 0.5rem 0.5rem black
+}
+
+.front .plate-lip {
+    background-color: white;
+}
+
+.rear .plate-lip {
+    background-color: #fbda06;
+}
