@@ -9,30 +9,12 @@
     font-style: normal
 }
 
-.bg-white {
+.front {
     background-color: white;
 }
 
-.bg-yellow {
+.rear {
     background-color: #fbda06;
-}
-
-.bg-blue {
-    background-color: #4169e1;
-    color: white;
-}
-
-.bg-green {
-    background-color: #00b74f;
-    color: white;
-}
-
-.bg-none {
-    color: black;
-}
-
-.flag {
-    max-width: 2.5rem;
 }
 
 .plate-container {
@@ -63,6 +45,29 @@
     gap: 1.0rem;
     justify-content: center;
     align-items: center;
+    container-type: inline-size;
+}
+
+.blue-badge .plate-badge {
+    background-color: #4169e1;
+    color: white;
+}
+
+.green-badge .plate-badge {
+    background-color: #00b74f;
+    color: white;
+}
+
+.none-badge .plate-badge {
+    color: black;
+}
+
+.plate-badge-flag {
+    max-width: 2.5rem;
+}
+
+.plate-badge-text {
+    font-size: 50cqw;
 }
 
 .plate-maker,
@@ -73,6 +78,16 @@
     font-size: 0.4rem;
     padding: 0 0.35rem 0 0.25rem;
     color: black;
+}
+
+.front .plate-maker,
+.front .plate-bs-number {
+    background-color: white;
+}
+
+.rear .plate-maker,
+.rear .plate-bs-number {
+    background-color: #fbda06;
 }
 
 .plate-bs-number {

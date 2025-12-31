@@ -23,9 +23,11 @@ const BADGE_BACKGROUNDS = [
     'green',
 ];
 
+// Display name: file name.
 const BADGE_TYPES = {
     'None': 'none',
-    'UK': 'union_jack.svg',
+    'UK': 'uk',
+    'ENG': 'eng',
 };
 
 const uppercaseWord = (word) => {
@@ -163,7 +165,11 @@ frontBadgeInput.addEventListener('change', () => {
 
         const img = frontPlateBadge.querySelector('img');
 
-        img.src = 'img/flags/' + frontBadgeInput.value;
+        img.src = 'img/flags/' + frontBadgeInput.value + '.svg';
+
+        const textDiv = frontPlateBadge.querySelector('div');
+
+        textDiv.innerText = frontBadgeInput.value;
     }
 });
 
@@ -175,7 +181,11 @@ rearBadgeInput.addEventListener('change', () => {
 
         const img = rearPlateBadge.querySelector('img');
 
-        img.src = 'img/flags/' + rearBadgeInput.value;
+        img.src = 'img/flags/' + rearBadgeInput.value + '.svg';
+
+        const textDiv = rearPlateBadge.querySelector('div');
+
+        textDiv.innerText = rearBadgeInput.value;
     }
 });
 
@@ -189,18 +199,18 @@ BADGE_BACKGROUNDS.forEach((background) => {
 
 frontBadgeBackgroundInput.addEventListener('change', () => {
     BADGE_BACKGROUNDS.forEach((background) => {
-        frontPlateBadge.classList.remove('bg-' + background);
+        frontPlate.classList.remove(background + '-badge');
     });
 
-    frontPlateBadge.classList.add('bg-' + frontBadgeBackgroundInput.value);
+    frontPlate.classList.add(frontBadgeBackgroundInput.value + '-badge');
 });
 
 rearBadgeBackgroundInput.addEventListener('change', () => {
     BADGE_BACKGROUNDS.forEach((background) => {
-        rearPlateBadge.classList.remove('bg-' + background);
+        rearPlate.classList.remove(background + '-badge');
     });
 
-    rearPlateBadge.classList.add('bg-' + rearBadgeBackgroundInput.value);
+    rearPlate.classList.add(rearBadgeBackgroundInput.value + '-badge');
 });
 
 const inputs = document.querySelectorAll('input, select');
