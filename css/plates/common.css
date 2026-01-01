@@ -20,32 +20,41 @@
 .plate-container {
     margin: 0;
     padding: 0;
-    border-radius: 1.0rem;
+    border-radius: 16em;
     font-family: 'dvlavrm', sans-serif;
+    font-size: min(0.125vw, 0.25vh);
+    /*font-size: 1px;*/ /* Setting this to 1px allows 1mm === 1px measurements */
     color: black;
     text-transform: uppercase;
     display: flex;
     position: relative;
     justify-content: center;
     align-items: center;
-    box-shadow: 0.5rem 0.5rem 1.0rem black;
+    box-shadow: 8em 8em 16em black;
 }
 
 .plate-number {
-    width: 27.5rem;
+    width: 440em;
     overflow: hidden;
     text-align: center;
-    font-size: 6.6rem;
+}
+
+.plate-number span {
+    font-size: 107em; /* Needs to be 79mm - defined size includes character bounding and extensions */
 }
 
 .plate-badge {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 1.0rem;
+    gap: 16em;
     justify-content: center;
     align-items: center;
     container-type: inline-size;
+}
+
+.plate-badge span {
+    font-size: 25em;
 }
 
 .blue-badge .plate-badge {
@@ -63,11 +72,7 @@
 }
 
 .plate-badge-flag {
-    max-width: 2.5rem;
-}
-
-.plate-badge-text {
-    font-size: 50cqw;
+    max-width: 40em;
 }
 
 .plate-maker,
@@ -75,9 +80,13 @@
     position: absolute;
     font-family: sans-serif;
     font-weight: lighter;
-    font-size: 0.4rem;
-    padding: 0 0.35rem 0 0.25rem;
+    padding: 0 5em 0 5em;
     color: black;
+}
+
+.plate-maker span,
+.plate-bs-number span {
+    font-size: 6em;
 }
 
 .front .plate-maker,
@@ -91,17 +100,20 @@
 }
 
 .plate-bs-number {
-    right: 1.1rem;
+    right: 0;
 }
 
 .plate-lip {
     display: none;
-    box-shadow: 0.5rem 0.5rem 0.5rem black;
-    font-size: 0.5rem;
+    box-shadow: 8em 8em 8em black;
     font-family: sans-serif;
     font-weight: bold;
     overflow: hidden;
     white-space: nowrap;
+}
+
+.plate-lip span {
+    font-size: 8em;
 }
 
 .front .plate-lip {

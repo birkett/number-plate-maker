@@ -67,21 +67,21 @@ const rearPlateBadge = document.getElementById('rear-plate-badge');
 const numberInput = document.getElementById('input-number');
 
 numberInput.addEventListener('input', (e) => {
-    const numberElements = document.getElementsByClassName('plate-number');
+    const frontPlateNumber = document.getElementById('front-plate-number');
+    const rearPlateNumber = document.getElementById('rear-plate-number');
 
-    for (const element of numberElements) {
-        element.textContent = e.target.value;
-    }
+    frontPlateNumber.textContent = e.target.value;
+    rearPlateNumber.textContent = e.target.value;
 });
 
 const makerInput = document.getElementById('input-maker');
 
 makerInput.addEventListener('input', (e) => {
-    const makerElements = document.getElementsByClassName('plate-maker');
+    const frontPlateMaker = document.getElementById('front-plate-maker');
+    const rearPlateMaker = document.getElementById('rear-plate-maker');
 
-    for (const element of makerElements) {
-        element.textContent = e.target.value;
-    }
+    frontPlateMaker.textContent = e.target.value;
+    rearPlateMaker.textContent = e.target.value;
 });
 
 const validationHandler = (e) => {
@@ -192,9 +192,9 @@ frontBadgeInput.addEventListener('change', () => {
 
         img.src = 'img/flags/' + frontBadgeInput.value + '.svg';
 
-        const textDiv = frontPlateBadge.querySelector('div');
+        const span = frontPlateBadge.querySelector('span');
 
-        textDiv.innerText = frontBadgeInput.value;
+        span.innerText = frontBadgeInput.value;
     }
 });
 
@@ -208,9 +208,9 @@ rearBadgeInput.addEventListener('change', () => {
 
         img.src = 'img/flags/' + rearBadgeInput.value + '.svg';
 
-        const textDiv = rearPlateBadge.querySelector('div');
+        const span = rearPlateBadge.querySelector('span');
 
-        textDiv.innerText = rearBadgeInput.value;
+        span.innerText = rearBadgeInput.value;
     }
 });
 

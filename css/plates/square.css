@@ -1,12 +1,12 @@
 .square {
-    width: 17.5rem;
-    height: 12.7rem;
-    aspect-ratio: 203 / 280;
+    width: 280em;
+    height: 203em;
+    min-height: 203em;
 }
 
 .square.outer-border {
-    outline-offset: -0.35rem;
-    outline: 0.2rem solid black;
+    outline-offset: -6em;
+    outline: 3em solid black;
 }
 
 .square .plate-number {
@@ -14,8 +14,8 @@
 }
 
 .square.inner-border .plate-number {
-    outline: 0.2rem solid black;
-    border-radius: 0.5rem;
+    outline: 3em solid black;
+    border-radius: 8em;
 }
 
 .square.inner-border .plate-number,
@@ -24,24 +24,33 @@
 }
 
 .square .plate-badge {
-    border-radius: 0.6rem 0 0 0.6rem;
-    padding: 0.25rem;
+    padding: 4em;
+}
+
+.square .plate-badge span {
+    font-size: 14em;
 }
 
 .square.inner-border .plate-badge,
 .square.none-border .plate-badge {
-    left: -0.37rem;
-    width: 1.5rem;
-    height: 12.18rem;
+    left: -7em;
+    width: 25em;
+    height: 195em;
+    border-radius: 16em 0 0 16em;
 }
 
 .square.outer-border .plate-badge {
-    left: 0.3rem;
-    width: 2.0rem;
-    height: 11.5rem;
+    left: 5em;
+    width: 32em;
+    height: 184em;
+    border-radius: 10em 0 0 10em;
 }
 
 .square .plate-maker,
 .square .plate-bs-number {
-    margin: 12.0rem 0 0 0;
+    margin: 193em 0 0 0;
+}
+
+.square .plate-bs-number {
+    right: 15em;
 }

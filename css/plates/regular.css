@@ -1,12 +1,12 @@
 .regular {
-    width: 32.5rem;
-    height: 6.95rem;
-    aspect-ratio: 111/520;
+    width: 520em;
+    height: 111em;
+    min-height: 111em;
 }
 
 .regular.outer-border {
-    outline-offset: -0.35rem;
-    outline: 0.2rem solid black;
+    outline-offset: -6em;
+    outline: 3em solid black;
 }
 
 .regular .plate-number {
@@ -14,36 +14,40 @@
 }
 
 .regular.inner-border .plate-number {
-    outline-offset: 0.65rem;
-    outline: 0.2rem solid black;
-    border-radius: 0.1rem;
+    outline-offset: 10em;
+    outline: 3em solid black;
+    border-radius: 2em;
 }
 
 .regular.inner-border .plate-number,
 .regular.none-border .plate-number {
-    flex: 0.93;
+    flex: 0.94;
 }
 
 .regular .plate-badge {
-    width: 3.1rem;
+    width: 50em;
 }
 
 .regular.inner-border .plate-badge,
 .regular.none-border .plate-badge {
-    left: -1.01rem;
-    height: 6.95rem;
-    border-radius: 1.0rem 0 0 1.0rem;
+    left: -16em;
+    height: 111em;
+    border-radius: 16em 0 0 16em;
 }
 
 .regular.outer-border .plate-badge {
-    left: -0.625rem;
-    height: 6.3rem;
-    border-radius: 0.6rem 0 0 0.6rem;
+    left: -10em;
+    height: 99em;
+    border-radius: 10em 0 0 10em;
 }
 
 .regular .plate-maker,
 .regular .plate-bs-number {
-    margin: 6.4rem 0 0 0;
+    margin: 100em 0 0 0;
+}
+
+.regular .plate-bs-number {
+    right: 20em;
 }
 
 .regular.lipped .plate-lip {
@@ -51,8 +55,8 @@
     position: absolute;
     justify-content: center;
     align-items: center;
-    width: 23.15rem;
-    height: 0.65rem;
-    margin-top: 7.6rem;
-    border-radius: 0 0 0.6rem 0.6rem;
+    width: 370em;
+    height: 10em;
+    margin-top: 121em;
+    border-radius: 0 0 10em 10em;
 }
