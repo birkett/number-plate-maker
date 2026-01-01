@@ -8,11 +8,6 @@
     border-radius: 5% 5% 10% 10% / 10% 10% 85% 85%;
 }
 
-.aston.outer-border {
-    outline-offset: -6em;
-    outline: 3em solid black;
-}
-
 .aston .plate-number {
     margin-top: -24em;
     white-space: nowrap;

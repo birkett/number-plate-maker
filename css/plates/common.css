@@ -33,6 +33,11 @@
     box-shadow: 8em 8em 16em black;
 }
 
+.plate-container.outer-border {
+    outline-offset: -6em;
+    outline: 3em solid black;
+}
+
 .plate-number {
     width: 440em;
     overflow: hidden;

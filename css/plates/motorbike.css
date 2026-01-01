@@ -4,11 +4,6 @@
     min-height: 176em;
 }
 
-.motorbike.outer-border {
-    outline-offset: -6em;
-    outline: 3em solid black;
-}
-
 .motorbike .plate-number span {
     font-size: 87em; /* Needs to be 64mm - defined size includes character bounding and extensions */
     line-height: 0.9;

@@ -4,11 +4,6 @@
     min-height: 111em;
 }
 
-.regular.outer-border {
-    outline-offset: -6em;
-    outline: 3em solid black;
-}
-
 .regular .plate-number {
     white-space: nowrap;
 }

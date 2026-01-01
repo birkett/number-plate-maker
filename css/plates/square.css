@@ -4,11 +4,6 @@
     min-height: 203em;
 }
 
-.square.outer-border {
-    outline-offset: -6em;
-    outline: 3em solid black;
-}
-
 .square .plate-number {
     line-height: 0.9;
 }
