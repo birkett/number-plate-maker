@@ -46,6 +46,7 @@
 
 .plate-number span {
     font-size: 107em; /* Needs to be 79mm - defined size includes character bounding and extensions */
+    text-transform: uppercase;
 }
 
 .plate-badge {
@@ -60,6 +61,7 @@
 
 .plate-badge span {
     font-size: 25em;
+    text-transform: uppercase;
 }
 
 .blue-badge .plate-badge {

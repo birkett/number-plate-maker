@@ -38,11 +38,14 @@ const BADGE_BACKGROUNDS = [
     'green',
 ];
 
-// Display name: file name.
+// Display name: file name. Badge text is the uppercased file name.
 const BADGE_TYPES = {
     'None': 'none',
-    'UK': 'uk',
-    'ENG': 'eng',
+    'United Kingdom': 'uk',
+    'England': 'eng',
+    'Scotland': 'sco',
+    'Wales': 'wal',
+    'European Union': 'eu',
 };
 
 const uppercaseWord = (word) => {
