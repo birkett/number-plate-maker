@@ -18,44 +18,58 @@
         <div class="container">
             <div class="left">
                 <h1>Number Plate Maker</h1>
-                <h2>Common</h2>
-                <label for="input-number">Number</label>
-                <input type="text" id="input-number" name="number" value="EX51 MPL" maxlength="8" pattern="[A-Za-z0-9 ]{0,8}" />
-                <label for="input-maker">Maker</label>
-                <input type="text" id="input-maker" name="number" value="Maker Company DN01 1AB" maxlength="27" pattern="[A-Za-z0-9 ]{0,27}" />
 
-                <h2>Front Plate Style</h2>
-                <label for="input-front-plate-style">Style</label>
-                <select id="input-front-plate-style" name="front-plate-style"></select>
-                <label for="input-front-plate-border">Border</label>
-                <select id="input-front-plate-border" name="front-plate-border"></select>
-                <label for="input-front-plate-badge">Badge</label>
-                <select id="input-front-plate-badge" name="front-plate-badge"></select>
-                <label for="input-front-plate-badge-background">Badge Background</label>
-                <select id="input-front-plate-badge-background" name="front-plate-badge-background"></select>
-                <label for="input-front-plate-lipped">Lipped</label>
-                <input type="checkbox" id="input-front-plate-lipped" name="front-plate-lipped" />
-                <label for="input-front-plate-lip-style">Lip Style</label>
-                <select id="input-front-plate-lip-style" name="front-plate-lip-style"></select>
-                <label for="input-front-plate-lip-text">Lip Text</label>
-                <input type="text" id="input-front-plate-lip-text" name="front-plate-lip-text" value="Example lip text" />
+                <details class="panel" open>
+                    <summary>Common</summary>
+                    <div class="content">
+                        <label for="input-number">Number</label>
+                        <input type="text" id="input-number" name="number" value="EX51 MPL" maxlength="8" pattern="[A-Za-z0-9 ]{0,8}" />
+                        <label for="input-maker">Maker</label>
+                        <input type="text" id="input-maker" name="number" value="Maker Company DN01 1AB" maxlength="27" pattern="[A-Za-z0-9 ]{0,27}" />
+                    </div>
+                </details>
 
-                <h2>Rear Plate Style</h2>
-                <label for="input-rear-plate-style">Style</label>
-                <select id="input-rear-plate-style" name="rear-plate-style"></select>
-                <label for="input-rear-plate-border">Border</label>
-                <select id="input-rear-plate-border" name="rear-plate-border"></select>
-                <label for="input-rear-plate-badge">Badge</label>
-                <select id="input-rear-plate-badge" name="front-plate-badge"></select>
-                <label for="input-rear-plate-badge-background">Badge Background</label>
-                <select id="input-rear-plate-badge-background" name="rear-plate-badge-background"></select>
-                <label for="input-rear-plate-lipped">Lipped</label>
-                <input type="checkbox" id="input-rear-plate-lipped" name="rear-plate-lipped" />
-                <label for="input-rear-plate-lip-style">Lip Style</label>
-                <select id="input-rear-plate-lip-style" name="rear-plate-lip-style"></select>
-                <label for="input-rear-plate-lip-text">Lip Text</label>
-                <input type="text" id="input-rear-plate-lip-text" name="rear-plate-lip-text" value="Example lip text" />
+                <details class="panel">
+                    <summary>Front Plate Style</summary>
+                    <div class="content">
+                        <label for="input-front-plate-style">Style</label>
+                        <select id="input-front-plate-style" name="front-plate-style"></select>
+                        <label for="input-front-plate-border">Border</label>
+                        <select id="input-front-plate-border" name="front-plate-border"></select>
+                        <label for="input-front-plate-badge">Badge</label>
+                        <select id="input-front-plate-badge" name="front-plate-badge"></select>
+                        <label for="input-front-plate-badge-background">Badge Background</label>
+                        <select id="input-front-plate-badge-background" name="front-plate-badge-background"></select>
+                        <label for="input-front-plate-lipped">Lipped</label>
+                        <input type="checkbox" id="input-front-plate-lipped" name="front-plate-lipped" />
+                        <label for="input-front-plate-lip-style">Lip Style</label>
+                        <select id="input-front-plate-lip-style" name="front-plate-lip-style"></select>
+                        <label for="input-front-plate-lip-text">Lip Text</label>
+                        <input type="text" id="input-front-plate-lip-text" name="front-plate-lip-text" value="Example lip text" />
+                    </div>
+                </details>
+
+                <details class="panel">
+                    <summary>Rear Plate Style</summary>
+                    <div class="content">
+                        <label for="input-rear-plate-style">Style</label>
+                        <select id="input-rear-plate-style" name="rear-plate-style"></select>
+                        <label for="input-rear-plate-border">Border</label>
+                        <select id="input-rear-plate-border" name="rear-plate-border"></select>
+                        <label for="input-rear-plate-badge">Badge</label>
+                        <select id="input-rear-plate-badge" name="front-plate-badge"></select>
+                        <label for="input-rear-plate-badge-background">Badge Background</label>
+                        <select id="input-rear-plate-badge-background" name="rear-plate-badge-background"></select>
+                        <label for="input-rear-plate-lipped">Lipped</label>
+                        <input type="checkbox" id="input-rear-plate-lipped" name="rear-plate-lipped" />
+                        <label for="input-rear-plate-lip-style">Lip Style</label>
+                        <select id="input-rear-plate-lip-style" name="rear-plate-lip-style"></select>
+                        <label for="input-rear-plate-lip-text">Lip Text</label>
+                        <input type="text" id="input-rear-plate-lip-text" name="rear-plate-lip-text" value="Example lip text" />
+                    </div>
+                </details>
             </div>
+
             <div class="right">
                 <div id="front-plate" class="plate-container front regular outer-border blue-badge">
                     <div id="front-plate-badge" class="plate-badge">

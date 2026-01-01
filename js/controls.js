@@ -12,6 +12,8 @@ const REAR_PLATE_STYLES = [
     'aston',
 ];
 
+const DEFAULT_STYLE = 'regular';
+
 // Aston is "lipped", but does not support customization - the lip element is used for shaping the plate.
 const STYLES_SUPPORTING_LIP = [
     'regular',
@@ -108,7 +110,7 @@ const frontStyleInput = document.getElementById('input-front-plate-style');
 const frontLipStyleInput = document.getElementById('input-front-plate-lip-style');
 
 FRONT_PLATE_STYLES.forEach((style) => {
-    frontStyleInput.add(new Option(uppercaseWord(style), style));
+    frontStyleInput.add(new Option(uppercaseWord(style), style, undefined, style === DEFAULT_STYLE));
 });
 
 frontStyleInput.addEventListener('change', () => {
@@ -131,7 +133,7 @@ const rearStyleInput = document.getElementById('input-rear-plate-style');
 const rearLipStyleInput = document.getElementById('input-rear-plate-lip-style');
 
 REAR_PLATE_STYLES.forEach((style) => {
-    rearStyleInput.add(new Option(uppercaseWord(style), style));
+    rearStyleInput.add(new Option(uppercaseWord(style), style, undefined, style === DEFAULT_STYLE));
 });
 
 rearStyleInput.addEventListener('change', () => {
@@ -300,3 +302,17 @@ rearLipTextInput.addEventListener('input', (e) => {
 const inputs = document.querySelectorAll('input, select');
 
 inputs.forEach((input) => triggerInputChange(input));
+
+const panels = document.querySelectorAll('.panel');
+
+panels.forEach((panel) => {
+    panel.addEventListener('toggle', () => {
+        if (panel.open) {
+            panels.forEach((other) => {
+                if (other !== panel) {
+                    other.open = false;
+                }
+            });
+        }
+    });
+});
