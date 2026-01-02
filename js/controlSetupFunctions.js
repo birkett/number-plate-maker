@@ -88,7 +88,7 @@ export const lipChangeHandler = (element, data, plateStyleElement) => (event) =>
 };
 
 export const flagChangeHandler = (element, data, imageElement, textElement) => (event) => {
-    const FLAGS_DIRECTORY = '/img/flags/';
+    const FLAGS_DIRECTORY = 'img/flags/';
 
     changeHandler(element, data)(event);
 
