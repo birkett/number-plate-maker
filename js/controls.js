@@ -73,8 +73,8 @@ makerInput.addEventListener('input', textInputHandler(rearPlateMaker));
 frontLipTextInput.addEventListener('input', textInputHandler(frontPlateLip));
 rearLipTextInput.addEventListener('input', textInputHandler(rearPlateLip));
 
-frontStyleInput.addEventListener('change', changeHandler(frontPlate, plateStyles, frontLipStyleInput));
-rearStyleInput.addEventListener('change', changeHandler(rearPlate, plateStyles, rearLipStyleInput));
+frontStyleInput.addEventListener('change', changeHandler(frontPlate, plateStyles, [frontLippedInput, frontLipStyleInput]));
+rearStyleInput.addEventListener('change', changeHandler(rearPlate, plateStyles, [rearLippedInput, rearLipStyleInput]));
 
 frontBorderInput.addEventListener('change', changeHandler(frontPlate, borderStyles));
 rearBorderInput.addEventListener('change', changeHandler(rearPlate, borderStyles));

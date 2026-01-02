@@ -57,15 +57,15 @@ export const textInputHandler = (element) => (event) => {
     element.textContent = event.target.value;
 };
 
-export const changeHandler = (element, data, notifyElement = undefined, addCriteria) => (event) => {
+export const changeHandler = (element, data, notifyElements = undefined, addCriteria) => (event) => {
     removeClassesFromElementFromData(element, data);
 
     if (addCriteria !== false) {
         element.classList.add(data[event.target.value]?.styleClass);
     }
 
-    if (notifyElement) {
-        triggerInputChange(notifyElement);
+    if (notifyElements) {
+        notifyElements.forEach((element) => triggerInputChange(element));
     }
 };
 
