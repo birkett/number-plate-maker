@@ -2,7 +2,7 @@ export const plateStyles = {
     none: {
         displayName: 'None',
         position: 'both',
-        styleClass: 'none',
+        styleClass: 'hidden',
     },
     regular: {
         displayName: 'Regular',
