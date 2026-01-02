@@ -6,12 +6,14 @@ import { plateStyles, frontPlateStyles, rearPlateStyles } from './plateStyles.js
 import {
     addOptionsToElementFromData,
     changeHandler,
+    flagChangeHandler,
     inputValidationHandler,
+    lipChangeHandler,
+    lipStyleChangeHandler,
+    panelHandler,
     textInputHandler,
     triggerInputChange,
 } from './controlSetupFunctions.js';
-
-const FLAGS_DIRECTORY = '/img/flags/';
 
 const frontPlate = document.getElementById('front-plate');
 const rearPlate = document.getElementById('rear-plate');
@@ -75,52 +77,18 @@ rearStyleInput.addEventListener('change', changeHandler(rearPlate, plateStyles, 
 frontBorderInput.addEventListener('change', changeHandler(frontPlate, borderStyles));
 rearBorderInput.addEventListener('change', changeHandler(rearPlate, borderStyles));
 
-frontBadgeInput.addEventListener('change', changeHandler(frontPlate, badgeStyles));
-
-frontBadgeInput.addEventListener('change', (e) => {
-    frontPlateBadgeImage.src = `${FLAGS_DIRECTORY}${badgeStyles[e.target.value]?.fileName}`;
-    frontPlateBadgeText.innerText = badgeStyles[e.target.value]?.badgeText;
-});
-
-rearBadgeInput.addEventListener('change', changeHandler(rearPlate, badgeStyles));
-
-rearBadgeInput.addEventListener('change', (e) => {
-    rearPlateBadgeImage.src = `${FLAGS_DIRECTORY}${badgeStyles[e.target.value]?.fileName}`;
-    rearPlateBadgeText.innerText = badgeStyles[e.target.value]?.badgeText;
-});
+frontBadgeInput.addEventListener('change', flagChangeHandler(frontPlate, badgeStyles, frontPlateBadgeImage, frontPlateBadgeText));
+rearBadgeInput.addEventListener('change', flagChangeHandler(rearPlate, badgeStyles, rearPlateBadgeImage, rearPlateBadgeText));
 
 frontBadgeBackgroundInput.addEventListener('change', changeHandler(frontPlate, badgeBackgroundStyles));
 rearBadgeBackgroundInput.addEventListener('change', changeHandler(rearPlate, badgeBackgroundStyles));
 
-frontLippedInput.addEventListener('change', (e) => {
-    frontPlate.classList.remove('lipped');
+frontLippedInput.addEventListener('change', lipChangeHandler(frontPlate, plateStyles, frontStyleInput));
+rearLippedInput.addEventListener('change', lipChangeHandler(rearPlate, plateStyles, rearStyleInput));
 
-    if (e.target.checked && plateStyles[frontStyleInput.value]?.supportsLip) {
-        frontPlate.classList.add('lipped');
-    }
-});
-
-rearLippedInput.addEventListener('change', (e) => {
-    rearPlate.classList.remove('lipped');
-
-    if (e.target.checked && plateStyles[rearStyleInput.value]?.supportsLip) {
-        rearPlate.classList.add('lipped');
-    }
-});
-
-frontLipStyleInput.addEventListener('change', changeHandler(frontPlate, lipStyles, undefined, plateStyles[frontStyleInput.value]?.supportsLip));
-rearLipStyleInput.addEventListener('change', changeHandler(rearPlate, lipStyles, undefined, plateStyles[rearStyleInput.value]?.supportsLip));
+frontLipStyleInput.addEventListener('change', lipStyleChangeHandler(frontPlate, lipStyles, plateStyles, frontStyleInput));
+rearLipStyleInput.addEventListener('change', lipStyleChangeHandler(rearPlate, lipStyles, plateStyles, rearStyleInput));
 
 inputs.forEach((input) => triggerInputChange(input));
 
-panels.forEach((panel) => {
-    panel.addEventListener('toggle', () => {
-        if (panel.open) {
-            panels.forEach((other) => {
-                if (other !== panel) {
-                    other.open = false;
-                }
-            });
-        }
-    });
-});
+panels.forEach((panel) => panel.addEventListener('toggle', panelHandler(panels, panel)));

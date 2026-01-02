@@ -1,10 +1,18 @@
 import { CommonMeta } from './commonStyle';
+import { PlateMeta } from './plateStyles';
+import { BadgeMeta } from './badgeStyles';
+import { LipMeta } from './lipStyles';
 
 export type ElementDataFn = (element: HTMLElement, data: CommonMeta) => void;
+export type InputEventFn = (event: InputEvent) => void;
 
 export const addOptionsToElementFromData: ElementDataFn;
 export const removeClassesFromElementFromData: ElementDataFn;
 export const triggerInputChange: (input: HTMLInputElement | HTMLSelectElement) => void;
-export const inputValidationHandler: (e: InputEvent) => void;
-export const textInputHandler: (element: HTMLInputElement) => (event: InputEvent) => void;
-export const changeHandler: (targetElement: HTMLElement, styles: CommonMeta, notifyElement?: HTMLInputElement | HTMLSelectElement, addCriteria?: boolean) => (event: InputEvent) => void;
+export const inputValidationHandler: InputEventFn;
+export const textInputHandler: (element: HTMLInputElement) => InputEventFn;
+export const changeHandler: (element: HTMLElement, data: CommonMeta, notifyElement?: HTMLInputElement | HTMLSelectElement, addCriteria?: boolean) => InputEventFn;
+export const lipStyleChangeHandler: (element: HTMLElement, data: LipMeta, plateStyleData: PlateMeta, plateStyleElement: HTMLSelectElement) => InputEventFn;
+export const lipChangeHandler: (element: HTMLElement, plateStyleData: PlateMeta, plateStyleElement: HTMLSelectElement) => InputEventFn;
+export const flagChangeHandler: (element: HTMLElement, data: BadgeMeta, imageElement: HTMLImageElement, textElement: HTMLSpanElement) => InputEventFn;
+export const panelHandler: (allPanels: NodeListOf<HTMLDetailsElement>, currentPanel: HTMLDetailsElement) => () => void;

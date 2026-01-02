@@ -5,9 +5,9 @@ export const addOptionsToElementFromData = (element, data) => {
 };
 
 const removeClassesFromElementFromData = (element, data) => {
-    Object.values(data).forEach((datum) => {
-        element.classList.remove(datum.styleClass);
-    });
+    for (const [_name, style] of Object.entries(data)) {
+        element.classList.remove(style.styleClass);
+    }
 };
 
 export const triggerInputChange = (input) => {
@@ -16,20 +16,20 @@ export const triggerInputChange = (input) => {
     input.dispatchEvent(event);
 };
 
-export const inputValidationHandler = (e) => {
-    if (e.inputType.startsWith('delete')) {
+export const inputValidationHandler = (event) => {
+    if (event.inputType.startsWith('delete')) {
         return;
     }
 
     const next =
-        e.target.value.slice(0, e.target.selectionStart) +
-        (e.data ?? '') +
-        e.target.value.slice(e.target.selectionEnd);
+        event.target.value.slice(0, event.target.selectionStart) +
+        (event.data ?? '') +
+        event.target.value.slice(event.target.selectionEnd);
 
-    const regex = new RegExp(`^${e.target.pattern}$`);
+    const regex = new RegExp(`^${event.target.pattern}$`);
 
-    if (!regex.test(next) || next.length > e.target.maxLength) {
-        e.preventDefault();
+    if (!regex.test(next) || next.length > event.target.maxLength) {
+        event.preventDefault();
     }
 };
 
@@ -37,14 +37,51 @@ export const textInputHandler = (element) => (event) => {
     element.textContent = event.target.value;
 };
 
-export const changeHandler = (targetElement, styles, notifyElement = undefined, addCriteria = true) => (event) => {
-    removeClassesFromElementFromData(targetElement, styles);
+export const changeHandler = (element, data, notifyElement = undefined, addCriteria) => (event) => {
+    removeClassesFromElementFromData(element, data);
 
-    if (addCriteria) {
-        targetElement.classList.add(styles[event.target.value]?.styleClass);
+    if (addCriteria !== false) {
+        element.classList.add(data[event.target.value]?.styleClass);
     }
 
     if (notifyElement) {
         triggerInputChange(notifyElement);
+    }
+};
+
+export const lipStyleChangeHandler = (element, data, plateStyleData, plateStyleElement) => (event) => {
+    removeClassesFromElementFromData(element, data);
+
+    if (plateStyleData[plateStyleElement.value]?.supportsLip) {
+        element.classList.add(data[event.target.value]?.styleClass);
+    }
+};
+
+export const lipChangeHandler = (element, data, plateStyleElement) => (event) => {
+    const LIPPED_CLASS = 'lipped';
+
+    element.classList.remove(LIPPED_CLASS);
+
+    if (event.target.checked && data[plateStyleElement.value]?.supportsLip) {
+        element.classList.add(LIPPED_CLASS);
+    }
+};
+
+export const flagChangeHandler = (element, data, imageElement, textElement) => (event) => {
+    const FLAGS_DIRECTORY = '/img/flags/';
+
+    changeHandler(element, data)(event);
+
+    imageElement.src = `${FLAGS_DIRECTORY}${data[event.target.value]?.fileName}`;
+    textElement.innerText = data[event.target.value]?.badgeText;
+};
+
+export const panelHandler = (allPanels, currentPanel) => () => {
+    if (currentPanel.open) {
+        allPanels.forEach((other) => {
+            if (other !== currentPanel) {
+                other.open = false;
+            }
+        });
     }
 };
