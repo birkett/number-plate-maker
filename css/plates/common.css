@@ -64,6 +64,10 @@
     text-transform: uppercase;
 }
 
+.hidden-badge .plate-badge {
+    display: none;
+}
+
 .blue-badge .plate-badge {
     background-color: #4169e1;
     color: white;

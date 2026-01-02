@@ -1,62 +1,8 @@
-const FRONT_PLATE_STYLES = [
-    'none',
-    'regular',
-    'motorbike',
-];
-
-const REAR_PLATE_STYLES = [
-    'none',
-    'regular',
-    'square',
-    'motorbike',
-    'aston',
-];
-
-const DEFAULT_STYLE = 'regular';
-
-// Aston is "lipped", but does not support customization - the lip element is used for shaping the plate.
-const STYLES_SUPPORTING_LIP = [
-    'regular',
-];
-
-const LIP_STYLES = [
-    'none',
-    'black',
-    'blue',
-    'green',
-];
-
-const BORDER_STYLES = [
-    'none',
-    'inner',
-    'outer',
-];
-
-const BADGE_BACKGROUNDS = [
-    'none',
-    'blue',
-    'green',
-];
-
-// Display name: file name. Badge text is the uppercased file name.
-const BADGE_TYPES = {
-    'None': 'none',
-    'United Kingdom': 'uk',
-    'England': 'eng',
-    'Scotland': 'sco',
-    'Wales': 'wal',
-    'European Union': 'eu',
-};
-
-const uppercaseWord = (word) => {
-    if (!word) {
-        return '';
-    }
-
-    const [first, ...rest] = word;
-
-    return first.toUpperCase() + rest.join('');
-};
+import { badgeStyles } from './badgeStyles.js';
+import { badgeBackgroundStyles } from './badgeBackgroundStyles.js';
+import { borderStyles } from './borderStyles.js';
+import { lipStyles } from './lipStyles.js';
+import { plateStyles, frontPlateStyles, rearPlateStyles } from './plateStyles.js';
 
 const triggerInputChange = (input) => {
     const event = new Event('change', { bubbles: true });
@@ -112,9 +58,9 @@ makerInput.addEventListener('beforeinput', validationHandler);
 const frontStyleInput = document.getElementById('input-front-plate-style');
 const frontLipStyleInput = document.getElementById('input-front-plate-lip-style');
 
-FRONT_PLATE_STYLES.forEach((style) => {
-    frontStyleInput.add(new Option(uppercaseWord(style), style, undefined, style === DEFAULT_STYLE));
-});
+for (const [name, style] of Object.entries(frontPlateStyles)) {
+    frontStyleInput.add(new Option(style.displayName, name, undefined, style.isDefault));
+}
 
 frontStyleInput.addEventListener('change', () => {
     frontPlate.style.display = 'none';
@@ -122,11 +68,11 @@ frontStyleInput.addEventListener('change', () => {
     if (frontStyleInput.value !== 'none') {
         frontPlate.style.display = 'flex';
 
-        FRONT_PLATE_STYLES.forEach((style) => {
-            frontPlate.classList.remove(style);
+        Object.values(plateStyles).forEach(({ styleClass }) => {
+            frontPlate.classList.remove(styleClass);
         });
 
-        frontPlate.classList.add(frontStyleInput.value);
+        frontPlate.classList.add(plateStyles[frontStyleInput.value]?.styleClass);
     }
 
     triggerInputChange(frontLipStyleInput);
@@ -135,9 +81,9 @@ frontStyleInput.addEventListener('change', () => {
 const rearStyleInput = document.getElementById('input-rear-plate-style');
 const rearLipStyleInput = document.getElementById('input-rear-plate-lip-style');
 
-REAR_PLATE_STYLES.forEach((style) => {
-    rearStyleInput.add(new Option(uppercaseWord(style), style, undefined, style === DEFAULT_STYLE));
-});
+for (const [name, style] of Object.entries(rearPlateStyles)) {
+    rearStyleInput.add(new Option(style.displayName, name, undefined, style.isDefault));
+}
 
 rearStyleInput.addEventListener('change', () => {
     rearPlate.style.display = 'none';
@@ -145,11 +91,11 @@ rearStyleInput.addEventListener('change', () => {
     if (rearStyleInput.value !== 'none') {
         rearPlate.style.display = 'flex';
 
-        REAR_PLATE_STYLES.forEach((style) => {
-            rearPlate.classList.remove(style);
+        Object.values(plateStyles).forEach(({ styleClass }) => {
+            rearPlate.classList.remove(styleClass);
         });
 
-        rearPlate.classList.add(rearStyleInput.value);
+        rearPlate.classList.add(plateStyles[rearStyleInput.value]?.styleClass);
     }
 
     triggerInputChange(rearLipStyleInput);
@@ -158,89 +104,89 @@ rearStyleInput.addEventListener('change', () => {
 const frontBorderInput = document.getElementById('input-front-plate-border');
 const rearBorderInput = document.getElementById('input-rear-plate-border');
 
-BORDER_STYLES.forEach((style) => {
-    frontBorderInput.add(new Option(uppercaseWord(style), style));
-    rearBorderInput.add(new Option(uppercaseWord(style), style));
-});
+for (const [name, { displayName, isDefault }] of Object.entries(borderStyles)) {
+    frontBorderInput.add(new Option(displayName, name, undefined, isDefault));
+    rearBorderInput.add(new Option(displayName, name, undefined, isDefault));
+}
 
 frontBorderInput.addEventListener('change', () => {
-    BORDER_STYLES.forEach((style) => {
-        frontPlate.classList.remove(style + '-border');
+    Object.values(borderStyles).forEach(({ styleClass }) => {
+        frontPlate.classList.remove(styleClass);
     });
 
-    frontPlate.classList.add(frontBorderInput.value + '-border');
+    frontPlate.classList.add(borderStyles[frontBorderInput.value]?.styleClass);
 });
 
 rearBorderInput.addEventListener('change', () => {
-    BORDER_STYLES.forEach((style) => {
-        rearPlate.classList.remove(style + '-border');
+    Object.values(borderStyles).forEach(({ styleClass }) => {
+        rearPlate.classList.remove(styleClass);
     });
 
-    rearPlate.classList.add(rearBorderInput.value + '-border');
+    rearPlate.classList.add(borderStyles[rearBorderInput.value]?.styleClass);
 });
 
 const frontBadgeInput = document.getElementById('input-front-plate-badge');
 const rearBadgeInput = document.getElementById('input-rear-plate-badge');
 
-Object.keys(BADGE_TYPES).forEach((type) => {
-    frontBadgeInput.add(new Option(type, BADGE_TYPES[type]));
-    rearBadgeInput.add(new Option(type, BADGE_TYPES[type]));
-});
+for (const [name, { displayName, isDefault }] of Object.entries(badgeStyles)) {
+    frontBadgeInput.add(new Option(displayName, name, undefined, isDefault));
+    rearBadgeInput.add(new Option(displayName, name, undefined, isDefault));
+}
 
 frontBadgeInput.addEventListener('change', () => {
-    frontPlateBadge.style.display = 'none';
+    Object.values(badgeStyles).forEach(({ styleClass }) => {
+        frontPlate.classList.remove(styleClass);
+    });
 
-    if (frontBadgeInput.value !== 'none') {
-        frontPlateBadge.style.display = 'flex';
+    frontPlate.classList.add(badgeStyles[frontBadgeInput.value]?.styleClass);
 
-        const img = frontPlateBadge.querySelector('img');
+    const img = frontPlateBadge.querySelector('img');
 
-        img.src = 'img/flags/' + frontBadgeInput.value + '.svg';
+    img.src = 'img/flags/' + badgeStyles[frontBadgeInput.value]?.fileName;
 
-        const span = frontPlateBadge.querySelector('span');
+    const span = frontPlateBadge.querySelector('span');
 
-        span.innerText = frontBadgeInput.value;
-    }
+    span.innerText = badgeStyles[frontBadgeInput.value]?.badgeText;
 });
 
 rearBadgeInput.addEventListener('change', () => {
-    rearPlateBadge.style.display = 'none';
+    Object.values(badgeStyles).forEach(({ styleClass }) => {
+        rearPlate.classList.remove(styleClass);
+    });
 
-    if (rearBadgeInput.value !== 'none') {
-        rearPlateBadge.style.display = 'flex';
+    rearPlate.classList.add(badgeStyles[rearBadgeInput.value]?.styleClass);
 
-        const img = rearPlateBadge.querySelector('img');
+    const img = rearPlateBadge.querySelector('img');
 
-        img.src = 'img/flags/' + rearBadgeInput.value + '.svg';
+    img.src = 'img/flags/' + badgeStyles[rearBadgeInput.value]?.fileName;
 
-        const span = rearPlateBadge.querySelector('span');
+    const span = rearPlateBadge.querySelector('span');
 
-        span.innerText = rearBadgeInput.value;
-    }
+    span.innerText = badgeStyles[rearBadgeInput.value]?.badgeText;
 });
 
 const frontBadgeBackgroundInput = document.getElementById('input-front-plate-badge-background');
 const rearBadgeBackgroundInput = document.getElementById('input-rear-plate-badge-background');
 
-BADGE_BACKGROUNDS.forEach((background) => {
-    frontBadgeBackgroundInput.add(new Option(uppercaseWord(background), background));
-    rearBadgeBackgroundInput.add(new Option(uppercaseWord(background), background));
-});
+for (const [name, { displayName, isDefault }] of Object.entries(badgeBackgroundStyles)) {
+    frontBadgeBackgroundInput.add(new Option(displayName, name, undefined, isDefault));
+    rearBadgeBackgroundInput.add(new Option(displayName, name, undefined, isDefault));
+}
 
 frontBadgeBackgroundInput.addEventListener('change', () => {
-    BADGE_BACKGROUNDS.forEach((background) => {
-        frontPlate.classList.remove(background + '-badge');
+    Object.values(badgeBackgroundStyles).forEach(({ styleClass }) => {
+        frontPlate.classList.remove(styleClass);
     });
 
-    frontPlate.classList.add(frontBadgeBackgroundInput.value + '-badge');
+    frontPlate.classList.add(badgeBackgroundStyles[frontBadgeBackgroundInput.value]?.styleClass);
 });
 
 rearBadgeBackgroundInput.addEventListener('change', () => {
-    BADGE_BACKGROUNDS.forEach((background) => {
-        rearPlate.classList.remove(background + '-badge');
+    Object.values(badgeBackgroundStyles).forEach(({ styleClass }) => {
+        rearPlate.classList.remove(styleClass);
     });
 
-    rearPlate.classList.add(rearBadgeBackgroundInput.value + '-badge');
+    rearPlate.classList.add(badgeBackgroundStyles[rearBadgeBackgroundInput.value]?.styleClass);
 });
 
 const frontLippedInput = document.getElementById('input-front-plate-lipped');
@@ -249,7 +195,7 @@ const rearLippedInput = document.getElementById('input-rear-plate-lipped');
 frontLippedInput.addEventListener('change', (e) => {
     frontPlate.classList.remove('lipped');
 
-    if (e.target.checked && STYLES_SUPPORTING_LIP.includes(frontStyleInput.value)) {
+    if (e.target.checked && plateStyles[frontStyleInput.value]?.supportsLip) {
         frontPlate.classList.add('lipped');
     }
 });
@@ -257,33 +203,33 @@ frontLippedInput.addEventListener('change', (e) => {
 rearLippedInput.addEventListener('change', (e) => {
     rearPlate.classList.remove('lipped');
 
-    if (e.target.checked && STYLES_SUPPORTING_LIP.includes(rearStyleInput.value)) {
+    if (e.target.checked && plateStyles[rearStyleInput.value]?.supportsLip) {
         rearPlate.classList.add('lipped');
     }
 });
 
-LIP_STYLES.forEach((style) => {
-    frontLipStyleInput.add(new Option(uppercaseWord(style), style));
-    rearLipStyleInput.add(new Option(uppercaseWord(style), style));
-});
+for (const [name, { displayName, isDefault }] of Object.entries(lipStyles)) {
+    frontLipStyleInput.add(new Option(displayName, name, undefined, isDefault));
+    rearLipStyleInput.add(new Option(displayName, name, undefined, isDefault));
+}
 
 frontLipStyleInput.addEventListener('change', () => {
-    LIP_STYLES.forEach((style) => {
-        frontPlate.classList.remove(style + '-lip');
+    Object.values(lipStyles).forEach(({ styleClass }) => {
+        frontPlate.classList.remove(styleClass);
     });
 
-    if (STYLES_SUPPORTING_LIP.includes(frontStyleInput.value)) {
-        frontPlate.classList.add(frontLipStyleInput.value + '-lip');
+    if (plateStyles[frontStyleInput.value]?.supportsLip) {
+        frontPlate.classList.add(lipStyles[frontLipStyleInput.value]?.styleClass);
     }
 });
 
 rearLipStyleInput.addEventListener('change', () => {
-    LIP_STYLES.forEach((style) => {
-        rearPlate.classList.remove(style + '-lip');
+    Object.values(lipStyles).forEach(({ styleClass }) => {
+        rearPlate.classList.remove(styleClass);
     });
 
-    if (STYLES_SUPPORTING_LIP.includes(rearStyleInput.value)) {
-        rearPlate.classList.add(rearLipStyleInput.value + '-lip');
+    if (plateStyles[rearStyleInput.value]?.supportsLip) {
+        rearPlate.classList.add(lipStyles[rearLipStyleInput.value]?.styleClass);
     }
 });
 
