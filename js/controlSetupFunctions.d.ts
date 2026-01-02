@@ -6,6 +6,8 @@ import { LipMeta } from './lipStyles';
 export type ElementDataFn = (element: HTMLElement, data: CommonMeta) => void;
 export type InputEventFn = (event: InputEvent) => void;
 
+export const getElementById: (id: string) => HTMLElement;
+export const querySelectorAll: (selectors: string) => NodeListOf<HTMLElement>;
 export const addOptionsToElementFromData: ElementDataFn;
 export const removeClassesFromElementFromData: ElementDataFn;
 export const triggerInputChange: (input: HTMLInputElement | HTMLSelectElement) => void;

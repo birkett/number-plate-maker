@@ -1,3 +1,23 @@
+export const getElementById = (id) => {
+    const element = document.getElementById(id);
+
+    if (!element) {
+        throw new Error(`Could not find element by ID ${id}`);
+    }
+
+    return element;
+};
+
+export const querySelectorAll = (selectors) => {
+    const elements = document.querySelectorAll(selectors);
+
+    if (!elements.length) {
+        throw new Error(`No elements found for selector ${selectors}`);
+    }
+
+    return elements;
+};
+
 export const addOptionsToElementFromData = (element, data) => {
     for (const [name, style] of Object.entries(data)) {
         element.add(new Option(style.displayName, name, undefined, style.isDefault));

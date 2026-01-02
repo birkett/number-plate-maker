@@ -7,46 +7,48 @@ import {
     addOptionsToElementFromData,
     changeHandler,
     flagChangeHandler,
+    getElementById,
     inputValidationHandler,
     lipChangeHandler,
     lipStyleChangeHandler,
     panelHandler,
+    querySelectorAll,
     textInputHandler,
     triggerInputChange,
 } from './controlSetupFunctions.js';
 
-const frontPlate = document.getElementById('front-plate');
-const rearPlate = document.getElementById('rear-plate');
-const frontPlateBadgeImage = document.getElementById('front-plate-badge-image');
-const rearPlateBadgeImage = document.getElementById('rear-plate-badge-image');
-const frontPlateBadgeText = document.getElementById('front-plate-badge-text');
-const rearPlateBadgeText = document.getElementById('rear-plate-badge-text');
-const frontPlateNumber = document.getElementById('front-plate-number');
-const rearPlateNumber = document.getElementById('rear-plate-number');
-const frontPlateMaker = document.getElementById('front-plate-maker');
-const rearPlateMaker = document.getElementById('rear-plate-maker');
-const frontPlateLip = document.getElementById('front-plate-lip');
-const rearPlateLip = document.getElementById('rear-plate-lip');
+const frontPlate = getElementById('front-plate');
+const rearPlate = getElementById('rear-plate');
+const frontPlateBadgeImage = getElementById('front-plate-badge-image');
+const rearPlateBadgeImage = getElementById('rear-plate-badge-image');
+const frontPlateBadgeText = getElementById('front-plate-badge-text');
+const rearPlateBadgeText = getElementById('rear-plate-badge-text');
+const frontPlateNumber = getElementById('front-plate-number');
+const rearPlateNumber = getElementById('rear-plate-number');
+const frontPlateMaker = getElementById('front-plate-maker');
+const rearPlateMaker = getElementById('rear-plate-maker');
+const frontPlateLip = getElementById('front-plate-lip');
+const rearPlateLip = getElementById('rear-plate-lip');
 
-const numberInput = document.getElementById('input-number');
-const makerInput = document.getElementById('input-maker');
-const frontStyleInput = document.getElementById('input-front-plate-style');
-const frontLipStyleInput = document.getElementById('input-front-plate-lip-style');
-const rearStyleInput = document.getElementById('input-rear-plate-style');
-const rearLipStyleInput = document.getElementById('input-rear-plate-lip-style');
-const frontBorderInput = document.getElementById('input-front-plate-border');
-const rearBorderInput = document.getElementById('input-rear-plate-border');
-const frontBadgeInput = document.getElementById('input-front-plate-badge');
-const rearBadgeInput = document.getElementById('input-rear-plate-badge');
-const frontBadgeBackgroundInput = document.getElementById('input-front-plate-badge-background');
-const rearBadgeBackgroundInput = document.getElementById('input-rear-plate-badge-background');
-const frontLippedInput = document.getElementById('input-front-plate-lipped');
-const rearLippedInput = document.getElementById('input-rear-plate-lipped');
-const frontLipTextInput = document.getElementById('input-front-plate-lip-text');
-const rearLipTextInput = document.getElementById('input-rear-plate-lip-text');
+const numberInput = getElementById('input-number');
+const makerInput = getElementById('input-maker');
+const frontStyleInput = getElementById('input-front-plate-style');
+const frontLipStyleInput = getElementById('input-front-plate-lip-style');
+const rearStyleInput = getElementById('input-rear-plate-style');
+const rearLipStyleInput = getElementById('input-rear-plate-lip-style');
+const frontBorderInput = getElementById('input-front-plate-border');
+const rearBorderInput = getElementById('input-rear-plate-border');
+const frontBadgeInput = getElementById('input-front-plate-badge');
+const rearBadgeInput = getElementById('input-rear-plate-badge');
+const frontBadgeBackgroundInput = getElementById('input-front-plate-badge-background');
+const rearBadgeBackgroundInput = getElementById('input-rear-plate-badge-background');
+const frontLippedInput = getElementById('input-front-plate-lipped');
+const rearLippedInput = getElementById('input-rear-plate-lipped');
+const frontLipTextInput = getElementById('input-front-plate-lip-text');
+const rearLipTextInput = getElementById('input-rear-plate-lip-text');
 
-const inputs = document.querySelectorAll('input, select');
-const panels = document.querySelectorAll('.panel');
+const inputs = querySelectorAll('input, select');
+const panels = querySelectorAll('.panel');
 
 addOptionsToElementFromData(frontStyleInput, frontPlateStyles);
 addOptionsToElementFromData(rearStyleInput, rearPlateStyles);
