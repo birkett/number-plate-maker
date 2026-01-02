@@ -105,3 +105,26 @@ export const panelHandler = (allPanels, currentPanel) => () => {
         });
     }
 };
+
+let randomModeInterval = undefined;
+
+export const randomModeHandler = (inputs, selects) => () => {
+    const changeInputs = () => {
+        const randomInput = inputs[Math.floor(Math.random() * selects.length)];
+
+        if (randomInput.options) {
+            randomInput.value = randomInput.options[Math.floor(Math.random() * randomInput.options.length)].value;
+
+            triggerInputChange(randomInput);
+        } else {
+            randomInput.click();
+        }
+    };
+
+    if (randomModeInterval) {
+        clearInterval(randomModeInterval);
+        randomModeInterval = undefined;
+    } else {
+        randomModeInterval = setInterval(changeInputs, 1000);
+    }
+};

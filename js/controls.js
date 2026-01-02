@@ -13,6 +13,7 @@ import {
     lipStyleChangeHandler,
     panelHandler,
     querySelectorAll,
+    randomModeHandler,
     textInputHandler,
     triggerInputChange,
 } from './controlSetupFunctions.js';
@@ -46,8 +47,10 @@ const frontLippedInput = getElementById('input-front-plate-lipped');
 const rearLippedInput = getElementById('input-rear-plate-lipped');
 const frontLipTextInput = getElementById('input-front-plate-lip-text');
 const rearLipTextInput = getElementById('input-rear-plate-lip-text');
+const toggleRandomMode = getElementById('input-toggle-random-mode');
 
 const inputs = querySelectorAll('input, select');
+const selects = querySelectorAll('select');
 const panels = querySelectorAll('.panel');
 
 addOptionsToElementFromData(frontStyleInput, frontPlateStyles);
@@ -94,3 +97,5 @@ rearLipStyleInput.addEventListener('change', lipStyleChangeHandler(rearPlate, li
 inputs.forEach((input) => triggerInputChange(input));
 
 panels.forEach((panel) => panel.addEventListener('toggle', panelHandler(panels, panel)));
+
+toggleRandomMode.addEventListener('click', randomModeHandler(inputs, selects));
